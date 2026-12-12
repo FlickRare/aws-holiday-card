@@ -1,14 +1,14 @@
-variable "availability_zone1" {
-  type        = string
-  description = "1st availability zone of dual AZ configuation"
-  default     = "eu-east-2a"
-}
+# variable "availability_zone1" {
+#   type        = string
+#   description = "1st availability zone of dual AZ configuation"
+#   default     = "eu-east-2a"
+# }
 
-variable "availability_zone2" {
-  type        = string
-  description = "2nd availability zone of dual AZ configuation"
-  default     = "eu-east-2b"
-}
+# variable "availability_zone2" {
+#   type        = string
+#   description = "2nd availability zone of dual AZ configuation"
+#   default     = "eu-east-2b"
+# }
 
 variable "domain_name" {
   type        = string
@@ -25,7 +25,7 @@ variable "static_media_s3" {
 variable "holiday_card_file" {
   type        = string
   description = "S3 bucket ID for static media assets"
-  default     = "holiday-card"
+  default     = "/photos/holiday-card"
 }
 
 variable "project_subdomain" {
