@@ -42,8 +42,11 @@ resource "aws_cloudfront_distribution" "holiday_card_cdn" {
       restriction_type = "none"
     }
   }
+
+  web_acl_id = aws_wafv2_web_acl.holiday-card.arn
+
   tags = {
-    Project        = "Holiday Card"
+    Project     = "Holiday Card"
     Environment = "Dev"
   }
 }

@@ -23,10 +23,11 @@ resource "aws_s3_object" "holiday-card" {
   key    = var.holiday_card_file
   source = "static-media/the_hightower_family_1.png"
   etag = filemd5("static-media/the_hightower_family_1.png")
+  content_type = "image/png"
   tags = {
-  Name        = "static-media"
-  Environment = "Dev"
-  Terraform = "true"
+    Name        = "static-media"
+    Environment = "Dev"
+    Terraform = "true"
   }
 }
 

@@ -25,7 +25,7 @@ variable "static_media_s3" {
 variable "holiday_card_file" {
   type        = string
   description = "S3 bucket ID for static media assets"
-  default     = "/photos/holiday-card"
+  default     = "photos/holiday-card"
 }
 
 variable "project_subdomain" {
