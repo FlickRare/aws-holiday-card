@@ -44,4 +44,6 @@ terraform.rc
 # planout
 
 # Ignore static-media files
-terraform/static-media/*
+*/static-media/*
+
+.venv/*

@@ -15,7 +15,6 @@ resource "aws_cloudfront_distribution" "holiday_card_cdn" {
   aliases = ["www.${var.domain_name}"]
   enabled             = true
   is_ipv6_enabled     = true
-  default_root_object = var.holiday_card_file
   default_cache_behavior {
     allowed_methods  = ["GET", "HEAD"]
     cached_methods   = ["GET", "HEAD"]

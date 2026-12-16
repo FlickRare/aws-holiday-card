@@ -1,0 +1,26 @@
+import os
+from flask import Flask, render_template, send_from_directory, url_for
+
+
+app = Flask(__name__)
+MEDIA_DIR = os.environ.get("MEDIA_DIR", "/mnt/app/photos")
+
+@app.route("/")
+def home():
+    image_url = url_for("media", filename="the_hightower_family_1.png")
+    return render_template("index.html", image_url=image_url)
+
+@app.route("/media/path:filename")
+def media(filename="the_hightower_family_1.png"):
+    return send_from_directory(MEDIA_DIR, filename)
+
+@app.route("/favicon.png")
+def favicon():
+    return send_from_directory(
+        os.path.join(app.root_path, "assets"),
+        "favicon.png",
+        mimetype="image/png",
+    )
+    
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=80)

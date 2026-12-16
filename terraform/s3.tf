@@ -8,6 +8,12 @@ resource "aws_s3_bucket" "static-media" {
   }
 }
 
+resource "aws_s3_bucket_versioning" "static-media" {
+  bucket = aws_s3_bucket.static-media.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
 
 resource "aws_s3_bucket_public_access_block" "static-media" {
   bucket = aws_s3_bucket.static-media.id
@@ -20,7 +26,20 @@ resource "aws_s3_bucket_public_access_block" "static-media" {
 
 resource "aws_s3_object" "holiday-card" {
   bucket = aws_s3_bucket.static-media.id
-  key    = var.holiday_card_file
+  key    = "photos/holiday-card"
+  source = "static-media/the_hightower_family_1.png"
+  etag = filemd5("static-media/the_hightower_family_1.png")
+  content_type = "image/png"
+  tags = {
+    Name        = "static-media"
+    Environment = "Dev"
+    Terraform = "true"
+  }
+}
+
+resource "aws_s3_object" "holiday-card-ECS" {
+  bucket = aws_s3_bucket.static-media.id
+  key    = "/app/photos/holiday-card"
   source = "static-media/the_hightower_family_1.png"
   etag = filemd5("static-media/the_hightower_family_1.png")
   content_type = "image/png"
@@ -51,4 +70,25 @@ data "aws_iam_policy_document" "holiday-card-bucket-policy" {
       values = [aws_cloudfront_distribution.holiday_card_cdn.arn]
     }
   }
+}
+
+resource "aws_s3files_file_system" "holiday_card_ECR" {
+  bucket   = aws_s3_bucket.static-media.arn
+  role_arn = aws_iam_role.ecs_s3_access.arn
+  depends_on = [aws_iam_role_policy.ecs_s3_access]
+}
+
+resource "aws_s3files_access_point" "holiday_card_ECR" {
+  file_system_id = aws_s3files_file_system.holiday_card_ECR.id
+
+  posix_user {
+    gid = 1001
+    uid = 1001
+  }
+}
+
+resource "aws_s3files_mount_target" "example" {
+  file_system_id = aws_s3files_file_system.holiday_card_ECR.id
+  count = length(module.vpc.private_subnets)
+  subnet_id = module.vpc.private_subnets[count.index]
 }
