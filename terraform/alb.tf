@@ -41,7 +41,7 @@ module "alb" {
 
       forward = {
         target_group_arn = module.alb.target_groups["ecs-app"].arn
-        container_name   = "flask-app" # must match the container name in container_definitions
+        container_name   = "ecs-app" # must match the container name in container_definitions
         container_port   = 80
       }
     }

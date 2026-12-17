@@ -50,42 +50,36 @@ module "ecs" {
         }
       }
 
+    create_task_exec_iam_role = false
+    task_exec_iam_role_arn    = aws_iam_role.ecs_task_execution.arn
+    create_tasks_iam_role     = false
+    tasks_iam_role_arn        = aws_iam_role.ecs_task_role.arn
       volume = {
-        name = "website-documents"
-        s3files_volume_configuration = {
-        access_point_arn = aws_s3files_access_point.holiday_card_ECR.arn
-        file_system_arn  = aws_s3files_file_system.holiday_card_ECR.arn
-        }
-      }
-
-      service_connect_configuration = {
-        namespace = "example"
-        service = [{
-          client_alias = {
-            port     = 80
-            dns_name = "ecs-sample"
+        website-documents = {
+          s3files_volume_configuration = {
+            access_point_arn = aws_s3files_access_point.holiday_card_ECR.arn
+            file_system_arn  = aws_s3files_file_system.holiday_card_ECR.arn
           }
-          port_name      = "ecs-sample"
-          discovery_name = "ecs-sample"
-        }]
+        }
       }
 
       load_balancer = {
         service = {
-          target_group_arn = "arn:aws:elasticloadbalancing:eu-west-1:1234567890:targetgroup/bluegreentarget1/209a844cd01825a4"
-          container_name   = "ecs-sample"
+          target_group_arn = module.alb.target_groups.ecs-app.arn
+          container_name   = "holiday-card"
           container_port   = 80
         }
       }
 
-      subnet_ids = ["subnet-abcde012", "subnet-bcde012a", "subnet-fghi345a"]
+      subnet_ids = module.vpc.private_subnets
 
       security_group_ingress_rules = {
         alb_3000 = {
           description                  = "Service port"
-          from_port                    = local.container_port
+          from_port                    = 80
+          to_port                      = 80
           ip_protocol                  = "tcp"
-          referenced_security_group_id = "sg-12345678"
+          referenced_security_group_id = module.alb.security_group_id
         }
       }
       security_group_egress_rules = {
@@ -98,8 +92,8 @@ module "ecs" {
   }
 
   tags = {
-    Environment = "Development"
-    Project     = "Example"
+    Environment = "Dev"
+    Terraform = "true"
   }
 }
 
@@ -107,3 +101,72 @@ data "aws_ecr_image" "holiday_card_app" {
   repository_name = "lab/holiday-card"
   image_tag       = var.holiday_card_ct_image
 }
+
+resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
+  role       = aws_iam_role.ecs_task_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+
+resource "aws_iam_role" "ecs_task_role" {
+  name = "holiday-card-ecs-task-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ecs-tasks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy" "ecs_s3_access" {
+  name = "ecs_s3_access"
+  role = aws_iam_role.ecs_s3_access.id
+
+  # Terraform's "jsonencode" function converts a
+  # Terraform expression result to valid JSON syntax.
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = ["s3:GetObject*", "s3:PutObject*", "s3:DeleteObject*"]
+        Effect   = "Allow"
+        Resource = "${aws_s3_bucket.static-media.arn}/*"
+      },
+      {
+        Action = ["s3:ListBucket","s3:GetBucketLocation"]
+        Effect   = "Allow"
+        Resource = "${aws_s3_bucket.static-media.arn}"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role" "ecs_s3_access" {
+  name = "ecs_s3_access"
+
+  # Terraform's "jsonencode" function converts a
+  # Terraform expression result to valid JSON syntax.
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action    = "sts:AssumeRole"
+        Effect    = "Allow"
+        Sid       = ""
+        Principal = {
+          Service = "elasticfilesystem.amazonaws.com"
+        }
+        Condition = {
+            StringEquals = {
+                "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+            }
+        }
+      },
+    ]
+  })
