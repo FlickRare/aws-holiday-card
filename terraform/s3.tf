@@ -72,6 +72,27 @@ data "aws_iam_policy_document" "holiday-card-bucket-policy" {
   }
 }
 
+resource "aws_iam_role_policy" "ecs_s3_access" {
+  name = "ecs_s3_access"
+  role = aws_iam_role.ecs_s3_access.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = ["s3:GetObject*", "s3:PutObject*", "s3:DeleteObject*"]
+        Effect   = "Allow"
+        Resource = "${aws_s3_bucket.static-media.arn}/*"
+      },
+      {
+        Action = ["s3:ListBucket","s3:GetBucketLocation"]
+        Effect   = "Allow"
+        Resource = "${aws_s3_bucket.static-media.arn}"
+      }
+    ]
+  })
+}
+
+
 resource "aws_s3files_file_system" "holiday_card_ECR" {
   bucket   = aws_s3_bucket.static-media.arn
   role_arn = aws_iam_role.ecs_s3_access.arn
