@@ -35,21 +35,21 @@ module "ecs" {
             readOnly      = true
             }
           ]
-          autoscaling_min_capacity = 1
-          autoscaling_max_capacity = 4
-          autoscaling_policies = {
-                  cpu = {
-                  policy_type = "TargetTrackingScaling"
-                  target_tracking_scaling_policy_configuration = {
-                  predefined_metric_specification = {
-                  predefined_metric_type = "ECSServiceAverageCPUUtilization"
-                  }
-                 target_value = 50
-               }
-             }
-          }
         }
       }
+      autoscaling_min_capacity = 1
+      autoscaling_max_capacity = 4
+      autoscaling_policies = {
+        cpu = {
+          policy_type = "TargetTrackingScaling"
+          target_tracking_scaling_policy_configuration = {
+            predefined_metric_specification = {
+              predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+            target_value = 50
+          }
+        }
+      } 
 
     create_task_exec_iam_role = false
     task_exec_iam_role_arn    = aws_iam_role.ecs_task_execution.arn
@@ -58,8 +58,8 @@ module "ecs" {
       volume = {
         website-documents = {
           s3files_volume_configuration = {
-            access_point_arn = aws_s3files_access_point.holiday_card_ECR.arn
-            file_system_arn  = aws_s3files_file_system.holiday_card_ECR.arn
+            access_point_arn = aws_s3files_access_point.holiday_card_ECS.arn
+            file_system_arn  = aws_s3files_file_system.holiday_card_ECS.arn
           }
         }
       }
@@ -158,8 +158,8 @@ resource "aws_iam_role_policy" "ecs_task_s3files" {
           "s3files:GetMountTarget"
         ]
         Resource = [
-          aws_s3files_file_system.holiday_card_ECR.arn,
-          aws_s3files_access_point.holiday_card_ECR.arn
+          aws_s3files_file_system.holiday_card_ECS.arn,
+          aws_s3files_access_point.holiday_card_ECS.arn
         ]
       },
       {

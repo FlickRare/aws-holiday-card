@@ -38,11 +38,8 @@ module "alb" {
       port               = 443
       protocol           = "HTTPS"
       certificate_arn    = module.acm-alb-us-east-2.acm_certificate_arn
-
       forward = {
-        target_group_arn = module.alb.target_groups["ecs-app"].arn
-        container_name   = "ecs-app" # must match the container name in container_definitions
-        container_port   = 80
+        target_group_key = "ecs-app"
       }
     }
   }

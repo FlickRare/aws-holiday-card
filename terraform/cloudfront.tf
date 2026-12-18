@@ -19,7 +19,7 @@ resource "aws_cloudfront_distribution" "holiday_card_cdn" {
   # }
 
   origin {
-    domain_name = "alb.knowyounetworks.com"
+    domain_name = "alb.${var.domain_name}"
     origin_id   = "alb-origin"
 
     custom_origin_config {

@@ -37,19 +37,6 @@ resource "aws_s3_object" "holiday-card" {
   }
 }
 
-resource "aws_s3_object" "holiday-card-ECS" {
-  bucket = aws_s3_bucket.static-media.id
-  key    = "/app/photos/holiday-card"
-  source = "static-media/the_hightower_family_1.png"
-  etag = filemd5("static-media/the_hightower_family_1.png")
-  content_type = "image/png"
-  tags = {
-    Name        = "static-media"
-    Environment = "Dev"
-    Terraform = "true"
-  }
-}
-
  resource "aws_s3_bucket_policy" "holiday-card-bucket-policy" {
    bucket = aws_s3_bucket.static-media.id
    policy = data.aws_iam_policy_document.holiday-card-bucket-policy.json
@@ -93,14 +80,14 @@ resource "aws_iam_role_policy" "ecs_s3_access" {
 }
 
 
-resource "aws_s3files_file_system" "holiday_card_ECR" {
+resource "aws_s3files_file_system" "holiday_card_ECS" {
   bucket   = aws_s3_bucket.static-media.arn
   role_arn = aws_iam_role.ecs_s3_access.arn
   depends_on = [aws_iam_role_policy.ecs_s3_access]
 }
 
-resource "aws_s3files_access_point" "holiday_card_ECR" {
-  file_system_id = aws_s3files_file_system.holiday_card_ECR.id
+resource "aws_s3files_access_point" "holiday_card_ECS" {
+  file_system_id = aws_s3files_file_system.holiday_card_ECS.id
 
   posix_user {
     gid = 1001
@@ -108,8 +95,25 @@ resource "aws_s3files_access_point" "holiday_card_ECR" {
   }
 }
 
-resource "aws_s3files_mount_target" "example" {
-  file_system_id = aws_s3files_file_system.holiday_card_ECR.id
+resource "aws_s3files_mount_target" "holiday_card" {
+  file_system_id = aws_s3files_file_system.holiday_card_ECS.id
   count = length(module.vpc.private_subnets)
   subnet_id = module.vpc.private_subnets[count.index]
+  security_groups = [aws_security_group.s3_files_mount.id]
+}
+
+resource "aws_security_group" "s3_files_mount" {
+  name        = "s3_files_mount"
+  description = "allow s3 file mount for ECS"
+  vpc_id      = module.vpc.vpc_id
+  tags = {
+    Name = "example"
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "s3_files_mount" {
+  security_group_id = aws_security_group.s3_files_mount.id
+  referenced_security_group_id = module.ecs.services["holiday-card"].security_group_id
+  ip_protocol = "tcp"
+  to_port     = 2049
 }

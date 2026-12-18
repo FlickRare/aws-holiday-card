@@ -3,7 +3,7 @@ from flask import Flask, render_template, send_from_directory, url_for
 
 
 app = Flask(__name__)
-MEDIA_DIR = os.environ.get("MEDIA_DIR", "/mnt/app/")
+MEDIA_DIR = os.environ.get("MEDIA_DIR", "/mnt/app/photos")
 
 
 @app.route("/")
@@ -12,7 +12,7 @@ def home():
     return render_template("index.html", image_url = image_url)
 
 
-@app.route("/media/path:filename")
+@app.route("/media/<path:filename>")
 def media(filename = "holiday-card"):
     return send_from_directory(MEDIA_DIR, filename)
 
