@@ -22,12 +22,6 @@ variable "static_media_s3" {
   default     = "static-media443b289af865496f13c42aff8f"
 }
 
-variable "holiday_card_file" {
-  type        = string
-  description = "S3 filepath for holiday-card object"
-  default     = "/app/holiday-card.png"
-}
-
 variable "holiday_card_ct_image" {
   type        = string
   description = "Current image tag for holiday-card app"

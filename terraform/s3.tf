@@ -114,6 +114,7 @@ resource "aws_security_group" "s3_files_mount" {
 resource "aws_vpc_security_group_ingress_rule" "s3_files_mount" {
   security_group_id = aws_security_group.s3_files_mount.id
   referenced_security_group_id = module.ecs.services["holiday-card"].security_group_id
+  from_port   = 2049
   ip_protocol = "tcp"
   to_port     = 2049
 }

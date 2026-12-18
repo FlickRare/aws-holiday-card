@@ -24,3 +24,14 @@ resource "aws_route53_record" "cdn" {
     evaluate_target_health = false
   }
 }
+
+resource "aws_route53_record" "www" {
+  zone_id = data.aws_route53_zone.selected.zone_id
+  name    = "www.${data.aws_route53_zone.selected.name}"
+  type    = "A"
+  alias {
+    name = aws_cloudfront_distribution.holiday_card_cdn.domain_name
+    zone_id = aws_cloudfront_distribution.holiday_card_cdn.hosted_zone_id
+    evaluate_target_health = false
+  }
+}

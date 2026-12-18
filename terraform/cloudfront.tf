@@ -1,22 +1,9 @@
-# resource "aws_cloudfront_origin_access_control" "holiday-card" {
-#   name                              = "s3-static-media-origin-oac"
-#   description                       = "OAC for holiday-card static website"
-#   origin_access_control_origin_type = "s3"
-#   signing_behavior                  = "always"
-#   signing_protocol                  = "sigv4"
-# }
-
 resource "aws_cloudfront_distribution" "holiday_card_cdn" {  
   aliases             = ["www.${var.domain_name}","cdn.${var.domain_name}"]
   enabled             = true
   is_ipv6_enabled     = true
   default_root_object = ""
 
-  # origin {
-  #   domain_name              = aws_s3_bucket.static-media.bucket_regional_domain_name
-  #   origin_id                = "s3-static-media-origin"
-  #   origin_access_control_id = aws_cloudfront_origin_access_control.holiday-card.id
-  # }
 
   origin {
     domain_name = "alb.${var.domain_name}"
