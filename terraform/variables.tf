@@ -1,7 +1,7 @@
 variable "domain_name" {
   type        = string
   description = "Project public domain name"
-  default     = "knowyounetworks.dev"
+  default     = "hightower-holidays.dev"
 }
 
 # variable "project_subdomain" {
@@ -25,5 +25,5 @@ variable "static_media_s3" {
 variable "holiday_card_ct_image" {
   type        = string
   description = "Current image tag for holiday-card app"
-  default     = "v1.6"
+  default     = "latest"
 }
