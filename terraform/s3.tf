@@ -27,8 +27,8 @@ resource "aws_s3_bucket_public_access_block" "static-media" {
 resource "aws_s3_object" "holiday-card" {
   bucket = aws_s3_bucket.static-media.id
   key    = "photos/holiday-card"
-  source = "assets/holiday-card.png"
-  etag = filemd5("static-media/the_hightower_family_1.png")
+  source = "../assets/holiday-card.png"
+  etag = filemd5("../assets/holiday-card.png")
   content_type = "image/png"
   tags = {
     Name        = "static-media"
@@ -106,9 +106,6 @@ resource "aws_security_group" "s3_files_mount" {
   name        = "s3_files_mount"
   description = "allow s3 file mount for ECS"
   vpc_id      = module.vpc.vpc_id
-  tags = {
-    Name = "example"
-  }
 }
 
 resource "aws_vpc_security_group_ingress_rule" "s3_files_mount" {
