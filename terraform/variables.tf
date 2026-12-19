@@ -4,18 +4,6 @@ variable "domain_name" {
   default     = "hightower-holidays.dev"
 }
 
-# variable "project_subdomain" {
-#   type        = string
-#   description = "Project sub_domain to public domain name"
-#   default     = "holiday-card"
-# }
-
-# variable "cdn_subdomain" {
-#   type        = string
-#   description = "CloudFront sub_domain to public domain name"
-#   default     = "cdn"
-# }
-
 variable "static_media_s3" {
   type        = string
   description = "S3 bucket ID for static media assets"

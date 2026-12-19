@@ -27,7 +27,7 @@ resource "aws_s3_bucket_public_access_block" "static-media" {
 resource "aws_s3_object" "holiday-card" {
   bucket = aws_s3_bucket.static-media.id
   key    = "photos/holiday-card"
-  source = "static-media/the_hightower_family_1.png"
+  source = "assets/holiday-card.png"
   etag = filemd5("static-media/the_hightower_family_1.png")
   content_type = "image/png"
   tags = {
