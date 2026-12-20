@@ -73,7 +73,7 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.service_name.holiday-card],
+            ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name],
             [".", "RunningTaskCount", ".", ".", ".", "."],
             [".", "DesiredTaskCount", ".", ".", ".", "."]
           ]
