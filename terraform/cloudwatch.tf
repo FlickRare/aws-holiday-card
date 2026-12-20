@@ -116,7 +116,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           title  = "ALB Target Group"
           view   = "timeSeries"
         }
-      }
+      },
       {
         type   = "metric"
         x      = 12
