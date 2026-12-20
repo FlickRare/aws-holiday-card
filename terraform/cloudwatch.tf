@@ -47,7 +47,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           ]
           period = 2880
           stat   = "Average"
-          region = "global"
+          region = "us-east-1"
           title  = "CloudFront"
           view   = "timeSeries"
         }
