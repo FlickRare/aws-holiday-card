@@ -20,7 +20,7 @@ resource "aws_cloudwatch_dashboard" "main" {
               "DistributionID",
               "EJMXN9RBJXNO9"
             ],
-             [
+            [
               ".",
               "BytesDownloaded",
               "Region",
@@ -69,7 +69,7 @@ resource "aws_cloudwatch_dashboard" "main" {
               "DistributionID",
               "EJMXN9RBJXNO9"
             ],
-             [
+            [
               "AWS/CloudFront",
               "BytesDownloaded",
               "Region",
