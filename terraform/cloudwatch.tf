@@ -40,7 +40,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/CloudFront", "Requests", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
-            ["AWS/CloudFront", "BytesDownloaded", "Region", "Global", "DistributionId", { yAxis = "right" }],
+            ["AWS/CloudFront", "BytesDownloaded", "Region", "Global", "DistributionId", aws_cloudfront_distribution.holiday_card_cdn.id, { yAxis = "right" }],
           ]
           yAxis : {
             right : {
