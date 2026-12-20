@@ -67,7 +67,7 @@ resource "aws_cloudwatch_dashboard" "main" {
               "Region",
               "us-east-2",
               "WebACLArn",
-              "${data.aws_wafv2_web_acl.holiday-card.arn}"
+              "${aws_wafv2_web_acl.holiday-card.arn}"
             ],
             [
               ".",
@@ -75,7 +75,7 @@ resource "aws_cloudwatch_dashboard" "main" {
               "Region",
               "us-east-2",
               "WebACLArn",
-              "${data.aws_wafv2_web_acl.holiday-card.arn}"
+              "${aws_wafv2_web_acl.holiday-card.arn}"
             ]
           ]
           period = 2880
