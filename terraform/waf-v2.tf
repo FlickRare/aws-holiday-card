@@ -1,5 +1,5 @@
 resource "aws_wafv2_web_acl" "holiday-card" {
-  name     = "holidary-card-webACL"
+  name     = "holiday-card-webACL"
   scope    = "CLOUDFRONT"
   provider = aws.us-east-1
 
