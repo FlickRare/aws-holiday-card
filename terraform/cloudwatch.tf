@@ -55,7 +55,7 @@ resource "aws_cloudwatch_dashboard" "main" {
             ["AWS/ApplicationELB", "RequestCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix],
             [".", "BlockedRequests", ".", ".", ".", "."],
             [".", "HealthyHostCount", ".", ".", ".", "."],
-            [".", "UnHealthyHostCount", ".", ".", ".", "."]    
+            [".", "UnHealthyHostCount", ".", ".", ".", "."]
           ]
           period = 300
           stat   = "Sum"
@@ -64,7 +64,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           view   = "timeSeries"
         }
       },
-            {
+      {
         type   = "metric"
         x      = 0
         y      = 18
@@ -75,7 +75,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           metrics = [
             ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.service_name.holiday-card],
             [".", "RunningTaskCount", ".", ".", ".", "."],
-            [".", "DesiredTaskCount", ".", ".", ".", "."]  
+            [".", "DesiredTaskCount", ".", ".", ".", "."]
           ]
           period = 300
           stat   = "Average"
