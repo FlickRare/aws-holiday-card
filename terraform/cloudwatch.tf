@@ -43,13 +43,13 @@ resource "aws_cloudwatch_dashboard" "main" {
               "Global",
               "DistributionID",
               "EJMXN9RBJXNO9"
-            ],
+            ]
           ]
           period = 2880
           stat   = "Average"
           region = "us-east-1"
-          title  = "Requests"
-          view   = "singleValue"
+          title  = "CloudFront"
+          view   = "timeSeries"
         }
       },
       {
@@ -62,43 +62,27 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             [
-              "AWS/CloudFront",
-              "Requests",
+              "AWS/WAFV2",
+              "AllowedRequests",
               "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
+              "us-east-2",
+              "WebACLArn",
+              "${data.aws_wafv2_web_acl.holiday-card.arn}"
             ],
             [
-              "AWS/CloudFront",
-              "BytesDownloaded",
+              ".",
+              "`BlockedRequests",
               "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
-            [
-              "AWS/CloudFront",
-              "4xxErrorRate",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
-            [
-              "AWS/CloudFront",
-              "5xxErrorRate",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
+              "us-east-2",
+              "WebACLArn",
+              "${data.aws_wafv2_web_acl.holiday-card.arn}"
+            ]
           ]
           period = 2880
           stat   = "Average"
           region = "us-east-1"
-          title  = "Requests"
-          view   = "singleValue"
+          title  = "WAFv2 ACL"
+          view   = "timeSeries"
         }
       },
     ]
