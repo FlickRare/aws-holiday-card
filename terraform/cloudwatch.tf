@@ -13,7 +13,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/CloudFront", "4xxErrorRate", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}", { id = "m1", visible = false }],
-            [".", "5xxErrorRate", ".", ".", ".", ".", { stat = "Average" }, { id = "m2", visible = false }],
+            ["AWS/CloudFront", "5xxErrorRate", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}", { id = "m2", visible = false }],
             [{ expression = "FILL(m1, 0)", label = "4xxErrorRate", id = "e1" }],
             [{ expression = "FILL(m2, 0)", label = "5xxErrorRate", id = "e2" }]
           ]
@@ -40,7 +40,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/CloudFront", "Requests", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
-            [".", "BytesDownloaded", ".", ".", ".", ".", { yAxis = "right" }],
+            ["AWS/CloudFront", "BytesDownloaded", "Region", "Global", "DistributionId", { yAxis = "right" }],
           ]
           yAxis : {
             right : {
@@ -64,7 +64,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/WAFV2", "AllowedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL", { id = "m3", visible = false }],
-            [".", "BlockedRequests", ".", ".", ".", ".", { id = "m4", visible = false }],
+            ["AWS/WAFV2", "BlockedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL", { id = "m4", visible = false }],
             [{ expression = "FILL(m3, 0)", label = "AllowedRequests", id = "e1" }],
             [{ expression = "FILL(m4, 0)", label = "BlockedRequests", id = "e2" }]
           ]
