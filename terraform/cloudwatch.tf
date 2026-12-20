@@ -12,8 +12,8 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/CloudFront", "4xxErrorRate", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
-            [".", "5xxErrorRate", ".", ".", ".", ".", { stat = "Average" }],
+            ["AWS/CloudFront", "4xxErrorRate", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}", { id = "m1", visible = false }],
+            [".", "5xxErrorRate", ".", ".", ".", ".", { stat = "Average" }, { id = "m2", visible = false }],
             [{ expression = "FILL(m1, 0)", label = "4xxErrorRate", id = "e1" }],
             [{ expression = "FILL(m2, 0)", label = "5xxErrorRate", id = "e2" }]
           ]
@@ -63,10 +63,10 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/WAFV2", "AllowedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL"],
-            [".", "BlockedRequests", ".", ".", ".", "."],
-            [{ expression = "FILL(m1, 0)", label = "AllowedRequests", id = "e1" }],
-            [{ expression = "FILL(m2, 0)", label = "BlockedRequests", id = "e2" }]
+            ["AWS/WAFV2", "AllowedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL", { id = "m3", visible = false }],
+            [".", "BlockedRequests", ".", ".", ".", ".", { id = "m4", visible = false }],
+            [{ expression = "FILL(m3, 0)", label = "AllowedRequests", id = "e1" }],
+            [{ expression = "FILL(m4, 0)", label = "BlockedRequests", id = "e2" }]
           ]
           yAxis : {
             left : {
