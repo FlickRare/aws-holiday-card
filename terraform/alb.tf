@@ -29,15 +29,15 @@ module "alb" {
     }
   }
 
-#   access_logs = {
-#     bucket = "my-alb-logs"
-#   }
+  #   access_logs = {
+  #     bucket = "my-alb-logs"
+  #   }
 
-   listeners = {
+  listeners = {
     ex-https = {
-      port               = 443
-      protocol           = "HTTPS"
-      certificate_arn    = module.acm-alb-us-east-2.acm_certificate_arn
+      port            = 443
+      protocol        = "HTTPS"
+      certificate_arn = module.acm-alb-us-east-2.acm_certificate_arn
       forward = {
         target_group_key = "ecs-app"
       }
@@ -60,7 +60,7 @@ module "alb" {
   }
 
   tags = {
-    Terraform = "true"
+    Terraform   = "true"
     Environment = "dev"
   }
 }

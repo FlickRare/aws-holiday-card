@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "terraform-aws-modules/vpc/aws"
+  source  = "terraform-aws-modules/vpc/aws"
   version = "6.9.0"
 
   name = "holiday-card"
@@ -11,16 +11,16 @@ module "vpc" {
 
   enable_nat_gateway = true
   single_nat_gateway = true
-    # Cost saving measure (NAT Gateway = $32/mo)
-  nat_gateway_names = ["holiday-card-ngw"]
+  # Cost saving measure (NAT Gateway = $32/mo)
+  nat_gateway_names   = ["holiday-card-ngw"]
   reuse_nat_ips       = true
-  external_nat_ip_ids = "${aws_eip.nat.*.id}"
+  external_nat_ip_ids = aws_eip.nat.*.id
 
   enable_dns_hostnames = true
-  enable_dns_support = true
+  enable_dns_support   = true
 
   tags = {
-    Terraform = "true"
+    Terraform   = "true"
     Environment = "dev"
   }
 }

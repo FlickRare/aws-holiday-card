@@ -1,7 +1,7 @@
 resource "aws_wafv2_web_acl" "holiday-card" {
-  name  = "holidary-card-webACL"
-  scope = "CLOUDFRONT"
-  provider = aws.us-east-1 
+  name     = "holidary-card-webACL"
+  scope    = "CLOUDFRONT"
+  provider = aws.us-east-1
 
   default_action {
     allow {}
@@ -26,7 +26,7 @@ resource "aws_wafv2_web_acl_rule" "RateLimit" {
   name        = "RateLimit" # Must match existing rule name
   priority    = 1
   web_acl_arn = aws_wafv2_web_acl.holiday-card.arn
-  provider = aws.us-east-1 
+  provider    = aws.us-east-1
 
   action {
     block {}
@@ -50,7 +50,7 @@ resource "aws_wafv2_web_acl_rule" "ipReputationBlock" {
   name        = "ipReputationBlock"
   priority    = 2
   web_acl_arn = aws_wafv2_web_acl.holiday-card.arn
-  provider = aws.us-east-1 
+  provider    = aws.us-east-1
 
   override_action {
     none {}

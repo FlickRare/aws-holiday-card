@@ -1,6 +1,6 @@
 module "ecs" {
-  source = "terraform-aws-modules/ecs/aws"
-  cluster_name = "holiday-card"
+  source                     = "terraform-aws-modules/ecs/aws"
+  cluster_name               = "holiday-card"
   cluster_capacity_providers = ["FARGATE", "FARGATE_SPOT"]
   default_capacity_provider_strategy = {
     FARGATE = {
@@ -30,9 +30,9 @@ module "ecs" {
           ]
           mountPoints = [
             {
-            sourceVolume  = "website-documents"
-            containerPath = "/mnt/app"
-            readOnly      = true
+              sourceVolume  = "website-documents"
+              containerPath = "/mnt/app"
+              readOnly      = true
             }
           ]
         }
@@ -49,12 +49,12 @@ module "ecs" {
             target_value = 50
           }
         }
-      } 
+      }
 
-    create_task_exec_iam_role = false
-    task_exec_iam_role_arn    = aws_iam_role.ecs_task_execution.arn
-    create_tasks_iam_role     = false
-    tasks_iam_role_arn        = aws_iam_role.ecs_task_role.arn
+      create_task_exec_iam_role = false
+      task_exec_iam_role_arn    = aws_iam_role.ecs_task_execution.arn
+      create_tasks_iam_role     = false
+      tasks_iam_role_arn        = aws_iam_role.ecs_task_role.arn
       volume = {
         website-documents = {
           s3files_volume_configuration = {
@@ -94,7 +94,7 @@ module "ecs" {
 
   tags = {
     Environment = "Dev"
-    Terraform = "true"
+    Terraform   = "true"
   }
 }
 
@@ -187,16 +187,16 @@ resource "aws_iam_role" "ecs_s3_access" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action    = "sts:AssumeRole"
-        Effect    = "Allow"
-        Sid       = ""
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Sid    = ""
         Principal = {
           Service = "elasticfilesystem.amazonaws.com"
         }
         Condition = {
-            StringEquals = {
-                "aws:SourceAccount" = data.aws_caller_identity.current.account_id
-            }
+          StringEquals = {
+            "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+          }
         }
       },
     ]

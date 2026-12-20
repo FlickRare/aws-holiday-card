@@ -1,5 +1,5 @@
-resource "aws_cloudfront_distribution" "holiday_card_cdn" {  
-  aliases             = ["www.${var.domain_name}","cdn.${var.domain_name}"]
+resource "aws_cloudfront_distribution" "holiday_card_cdn" {
+  aliases             = ["www.${var.domain_name}", "cdn.${var.domain_name}"]
   enabled             = true
   is_ipv6_enabled     = true
   default_root_object = ""
@@ -12,7 +12,7 @@ resource "aws_cloudfront_distribution" "holiday_card_cdn" {
     custom_origin_config {
       http_port              = 80
       https_port             = 443
-      origin_protocol_policy = "https-only"  # Always use HTTPS to the ALB
+      origin_protocol_policy = "https-only" # Always use HTTPS to the ALB
       origin_ssl_protocols   = ["TLSv1.2"]
     }
   }
@@ -22,9 +22,9 @@ resource "aws_cloudfront_distribution" "holiday_card_cdn" {
     cached_methods   = ["GET", "HEAD"]
     target_origin_id = "alb-origin"
     forwarded_values {
-      query_string   = false
+      query_string = false
       cookies {
-        forward      = "none"
+        forward = "none"
       }
     }
     min_ttl                = 0
