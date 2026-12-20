@@ -44,8 +44,8 @@ resource "aws_cloudwatch_dashboard" "main" {
       {
         type   = "metric"
         x      = 0
-        y      = 6
-        width  = 12
+        y      = 18
+        width  = 24
         height = 6
 
         properties = {
@@ -56,14 +56,14 @@ resource "aws_cloudwatch_dashboard" "main" {
           period = 300
           stat   = "Sum"
           region = "us-east-1"
-          title  = "WAFv2 Web ACL"
+          title  = "WAFv2 Web ACL Hits"
           view   = "timeSeries"
         }
       },
       {
         type   = "metric"
         x      = 0
-        y      = 12
+        y      = 6
         width  = 12
         height = 6
 
@@ -75,7 +75,45 @@ resource "aws_cloudwatch_dashboard" "main" {
           period = 300
           stat   = "Sum"
           region = "us-east-2"
-          title  = "ALB Target Group"
+          title  = "ALB Hits"
+          view   = "timeSeries"
+        }
+      },
+      {
+        type   = "metric"
+        x      = 12
+        y      = 6
+        width  = 12
+        height = 6
+
+        properties = {
+          metrics = [
+            ["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix],
+            [".", "UnHealthyHostCount", ".", ".", ".", "."]
+          ]
+          period = 300
+          stat   = "Sum"
+          region = "us-east-2"
+          title  = "ALB Host Counts"
+          view   = "timeSeries"
+        }
+      },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 12
+        width  = 12
+        height = 6
+
+        properties = {
+          metrics = [
+            ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name],
+            [".", "MemoryUtilization", ".", ".", ".", "."]
+          ]
+          period = 300
+          stat   = "Average"
+          region = "us-east-2"
+          title  = "ECS Host Resources"
           view   = "timeSeries"
         }
       },
@@ -88,51 +126,12 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix],
-            [".", "UnHealthyHostCount", ".", ".", ".", "."]
-          ]
-          period = 300
-          stat   = "Sum"
-          region = "us-east-2"
-          title  = "ALB Target Group"
-          view   = "timeSeries"
-        }
-      },
-      {
-        type   = "metric"
-        x      = 0
-        y      = 18
-        width  = 12
-        height = 6
-
-        properties = {
-          metrics = [
-            ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name],
-            [".", "MemoryUtilization", ".", ".", ".", "."]
+            ["AWS/ECS", "LiveTaskCount", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name]
           ]
           period = 300
           stat   = "Average"
           region = "us-east-2"
-          title  = "ALB Target Group"
-          view   = "timeSeries"
-        }
-      },
-      {
-        type   = "metric"
-        x      = 12
-        y      = 18
-        width  = 12
-        height = 6
-
-        properties = {
-          metrics = [
-            ["AWS/ECS", "RunningTaskCount", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name],
-            [".", "DesiredTaskCount", ".", ".", ".", "."]
-          ]
-          period = 300
-          stat   = "Average"
-          region = "us-east-2"
-          title  = "ALB Target Group"
+          title  = "ECS Task Count"
           view   = "timeSeries"
         }
       }
