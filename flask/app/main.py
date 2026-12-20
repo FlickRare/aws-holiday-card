@@ -9,12 +9,12 @@ MEDIA_DIR = os.environ.get("MEDIA_DIR", "/mnt/app/photos")
 
 @app.route("/")
 def home():
-    image_url = url_for("media", filename="holiday-card")
+    image_url = url_for("media", filename = "TheHightowerChristmas2026")
     return render_template("index.html", image_url = image_url)
 
 
 @app.route("/media/<path:filename>")
-def media(filename = "holiday-card"):
+def media(filename = "TheHightowerChristmas2026"):
     return send_from_directory(MEDIA_DIR, filename)
 
 
