@@ -12,40 +12,12 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            [
-              "AWS/CloudFront",
-              "Requests",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
-            [
-              ".",
-              "BytesDownloaded",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
-            [
-              ".",
-              "4xxErrorRate",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ],
-            [
-              ".",
-              "5xxErrorRate",
-              "Region",
-              "Global",
-              "DistributionID",
-              "EJMXN9RBJXNO9"
-            ]
+            ["AWS/CloudFront", "Requests", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
+            [".", "BytesDownloaded", ".", ".", ".", ".", { stat = "Sum" }],
+            [".", "4xxErrorRate", ".", ".", ".", "."], 
+            [".", "5xxErrorRate", ".", ".", ".", "."]
           ]
-          period = 2880
+          period = 300
           stat   = "Average"
           region = "us-east-1"
           title  = "CloudFront"
@@ -55,31 +27,18 @@ resource "aws_cloudwatch_dashboard" "main" {
       {
         type   = "metric"
         x      = 0
-        y      = 0
+        y      = 6
         width  = 24
         height = 6
 
         properties = {
           metrics = [
-            [
-              "AWS/WAFV2",
-              "AllowedRequests",
-              "Region",
-              "us-east-2",
-              "WebACLArn",
-              "${aws_wafv2_web_acl.holiday-card.arn}"
-            ],
-            [
-              ".",
-              "BlockedRequests",
-              "Region",
-              "us-east-2",
-              "WebACLArn",
-              "${aws_wafv2_web_acl.holiday-card.arn}"
+            ["AWS/WAFV2", "AllowedRequests", "WebACL", "HolidayCardACL", "Rule", "ALL"],
+            [".", "BlockedRequests", ".", ".", ".", "."]
             ]
           ]
-          period = 2880
-          stat   = "Average"
+          period = 300
+          stat   = "Sum"
           region = "us-east-1"
           title  = "WAFv2 Web ACL"
           view   = "timeSeries"
