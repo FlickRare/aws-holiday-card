@@ -8,7 +8,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         x      = 0
         y      = 0
         width  = 24
-        height = 12
+        height = 6
 
         properties = {
           metrics = [
@@ -47,7 +47,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           ]
           period = 2880
           stat   = "Average"
-          region = "us-east-1"
+          region = "global"
           title  = "CloudFront"
           view   = "timeSeries"
         }
@@ -57,7 +57,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         x      = 0
         y      = 0
         width  = 24
-        height = 12
+        height = 6
 
         properties = {
           metrics = [
@@ -71,7 +71,7 @@ resource "aws_cloudwatch_dashboard" "main" {
             ],
             [
               ".",
-              "`BlockedRequests",
+              "BlockedRequests",
               "Region",
               "us-east-2",
               "WebACLArn",
@@ -81,7 +81,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           period = 2880
           stat   = "Average"
           region = "us-east-1"
-          title  = "WAFv2 ACL"
+          title  = "WAFv2 Web ACL"
           view   = "timeSeries"
         }
       },
