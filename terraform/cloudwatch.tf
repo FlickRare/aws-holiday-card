@@ -50,7 +50,7 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/WAFV2", "AllowedRequests", "WebACL", "holiday-card-webACL", "Rule", "ALL"],
+            ["AWS/WAFV2", "AllowedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL"],
             [".", "BlockedRequests", ".", ".", ".", "."]
           ]
           period = 300
