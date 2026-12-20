@@ -1,4 +1,4 @@
-name: Terraform CI/CD
+name: Terraform Apply
 
 on:
   pull_request:
@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
     paths: ["terraform/**"]
+  workflow_run:
+    branches: [main]
+    workflows: ["Docker Build"]
+    types:
+      - completed
 
 permissions:
   id-token: write

@@ -1,5 +1,4 @@
-name: Build and Push to ECR
-
+name: Docker Build
 on:
   push:
     branches:
