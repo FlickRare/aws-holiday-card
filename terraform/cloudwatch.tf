@@ -13,12 +13,20 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/CloudFront", "4xxErrorRate", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
-            [".", "5xxErrorRate", ".", ".", ".", ".", { stat = "Average" }]
+            [".", "5xxErrorRate", ".", ".", ".", ".", { stat = "Average" }],
+            [{ expression = "FILL(m1, 0)", label = "4xxErrorRate", id = "e1" }],
+            [{ expression = "FILL(m2, 0)", label = "5xxErrorRate", id = "e2" }]
           ]
+          yAxis : {
+            left : {
+              min : 0,
+              max : 100
+            }
+          }
           period = 300
           stat   = "Average"
           region = "us-east-1"
-          title  = "CloudFront Hit Rates"
+          title  = "CloudFront Error Rates"
           view   = "timeSeries"
         }
       },
@@ -32,8 +40,13 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/CloudFront", "Requests", "Region", "Global", "DistributionId", "${aws_cloudfront_distribution.holiday_card_cdn.id}"],
-            [".", "BytesDownloaded", ".", ".", ".", "."],
+            [".", "BytesDownloaded", ".", ".", ".", ".", { yAxis = "right" }],
           ]
+          yAxis : {
+            right : {
+              min : 0,
+            }
+          }
           period = 300
           stat   = "Sum"
           region = "us-east-1"
@@ -51,8 +64,15 @@ resource "aws_cloudwatch_dashboard" "main" {
         properties = {
           metrics = [
             ["AWS/WAFV2", "AllowedRequests", "WebACL", "holidary-card-webACL", "Rule", "ALL"],
-            [".", "BlockedRequests", ".", ".", ".", "."]
+            [".", "BlockedRequests", ".", ".", ".", "."],
+            [{ expression = "FILL(m1, 0)", label = "AllowedRequests", id = "e1" }],
+            [{ expression = "FILL(m2, 0)", label = "BlockedRequests", id = "e2" }]
           ]
+          yAxis : {
+            left : {
+              min : 0
+            }
+          }
           period = 300
           stat   = "Sum"
           region = "us-east-1"
@@ -69,9 +89,13 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ApplicationELB", "RequestCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix],
-            [".", "BlockedRequests", ".", ".", ".", "."],
+            ["AWS/ApplicationELB", "RequestCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix]
           ]
+          yAxis : {
+            left : {
+              min : 0
+            }
+          }
           period = 300
           stat   = "Sum"
           region = "us-east-2"
@@ -91,8 +115,13 @@ resource "aws_cloudwatch_dashboard" "main" {
             ["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", module.alb.target_groups["ecs-app"].arn_suffix, "LoadBalancer", module.alb.arn_suffix],
             [".", "UnHealthyHostCount", ".", ".", ".", "."]
           ]
+          yAxis : {
+            left : {
+              min : 0
+            }
+          }
           period = 300
-          stat   = "Sum"
+          stat   = "Average"
           region = "us-east-2"
           title  = "ALB Host Counts"
           view   = "timeSeries"
@@ -110,6 +139,12 @@ resource "aws_cloudwatch_dashboard" "main" {
             ["AWS/ECS", "CPUUtilization", "ClusterName", module.ecs.cluster_name, "ServiceName", module.ecs.services.holiday-card.name],
             [".", "MemoryUtilization", ".", ".", ".", "."]
           ]
+          yAxis : { left : { min : 0, max : 100 } }
+          annotations : {
+            horizontal : [
+              { "label" : "AutoScaling threshold", "value" : 50, "color" : "#ff9900", "fill" : "above" }
+            ]
+          }
           period = 300
           stat   = "Average"
           region = "us-east-2"
