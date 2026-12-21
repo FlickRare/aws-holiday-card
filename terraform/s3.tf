@@ -37,6 +37,19 @@ resource "aws_s3_object" "holiday-card" {
   }
 }
 
+resource "aws_s3_object" "santa-photo" {
+  bucket       = aws_s3_bucket.static-media.id
+  key          = "photos/SantaPhoto2026"
+  source       = "../assets/SantaPhoto2026.png"
+  etag         = filemd5("../assets/SantaPhoto2026.png")
+  content_type = "image/png"
+  tags = {
+    Name        = "static-media"
+    Environment = "Dev"
+    Terraform   = "true"
+  }
+}
+
 resource "aws_s3_bucket_policy" "holiday-card-bucket-policy" {
   bucket = aws_s3_bucket.static-media.id
   policy = data.aws_iam_policy_document.holiday-card-bucket-policy.json
