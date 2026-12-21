@@ -11,7 +11,10 @@ MEDIA_DIR = os.environ.get("MEDIA_DIR", "/mnt/app/photos")
 def home():
     image_url = url_for("media", filename = "TheHightowerChristmas2026")
     second_image_url = url_for("media", filename = "SantaPhoto2026")
-    return render_template("index.html", image_url = image_url)
+    return render_template(
+        "index.html",
+        image_url = image_url,
+        second_image_url = second_image_url)
 
 
 @app.route("/media/<path:filename>")
